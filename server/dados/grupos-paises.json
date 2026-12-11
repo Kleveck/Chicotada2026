@@ -1,0 +1,33 @@
+{
+  "BOSMAN": [
+    "POR",
+    "ESP",
+    "FRA",
+    "ITA",
+    "ALE",
+    "AUT",
+    "GRE",
+    "ING",
+    "ESC",
+    "WAL",
+    "ILN",
+    "IRL",
+    "DIN",
+    "BEL",
+    "HOL",
+    "LUX",
+    "FIN",
+    "SUE"
+  ],
+  "PLOP": [
+    "POR",
+    "BRA",
+    "ANG",
+    "MOC",
+    "CAV",
+    "STP",
+    "GBI",
+    "GNE",
+    "TIM"
+  ]
+}

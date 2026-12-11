@@ -1,0 +1,870 @@
+[
+  {
+    "codigo": "AFG",
+    "nome": "Afeganistão"
+  },
+  {
+    "codigo": "AFS",
+    "nome": "África do Sul"
+  },
+  {
+    "codigo": "AGI",
+    "nome": "Anguilla"
+  },
+  {
+    "codigo": "AGL",
+    "nome": "Argélia"
+  },
+  {
+    "codigo": "ALA",
+    "nome": "Alândia"
+  },
+  {
+    "codigo": "ALB",
+    "nome": "Albânia"
+  },
+  {
+    "codigo": "ALE",
+    "nome": "Alemanha"
+  },
+  {
+    "codigo": "AND",
+    "nome": "Andorra"
+  },
+  {
+    "codigo": "ANG",
+    "nome": "Angola"
+  },
+  {
+    "codigo": "ANT",
+    "nome": "Antigua"
+  },
+  {
+    "codigo": "ARG",
+    "nome": "Argentina"
+  },
+  {
+    "codigo": "ARM",
+    "nome": "Arménia"
+  },
+  {
+    "codigo": "ARU",
+    "nome": "Aruba"
+  },
+  {
+    "codigo": "ASA",
+    "nome": "Arábia Saudita"
+  },
+  {
+    "codigo": "ATH",
+    "nome": "Antilhas Holandesas"
+  },
+  {
+    "codigo": "AUS",
+    "nome": "Austrália"
+  },
+  {
+    "codigo": "AUT",
+    "nome": "Áustria"
+  },
+  {
+    "codigo": "AZB",
+    "nome": "Azerbeijão"
+  },
+  {
+    "codigo": "BAH",
+    "nome": "Bahamas"
+  },
+  {
+    "codigo": "BAR",
+    "nome": "Bahrain"
+  },
+  {
+    "codigo": "BBD",
+    "nome": "Barbados"
+  },
+  {
+    "codigo": "BEL",
+    "nome": "Bélgica"
+  },
+  {
+    "codigo": "BER",
+    "nome": "Bermuda"
+  },
+  {
+    "codigo": "BGD",
+    "nome": "Bangladesh"
+  },
+  {
+    "codigo": "BIR",
+    "nome": "Birmânia"
+  },
+  {
+    "codigo": "BKF",
+    "nome": "Burkina-Fasso"
+  },
+  {
+    "codigo": "BLA",
+    "nome": "Belau"
+  },
+  {
+    "codigo": "BLR",
+    "nome": "Bielorússia"
+  },
+  {
+    "codigo": "BLZ",
+    "nome": "Belize"
+  },
+  {
+    "codigo": "BNI",
+    "nome": "Benin"
+  },
+  {
+    "codigo": "BOL",
+    "nome": "Bolívia"
+  },
+  {
+    "codigo": "BOS",
+    "nome": "Bósnia"
+  },
+  {
+    "codigo": "BRA",
+    "nome": "Brasil"
+  },
+  {
+    "codigo": "BRU",
+    "nome": "Brunei"
+  },
+  {
+    "codigo": "BTW",
+    "nome": "Botswana"
+  },
+  {
+    "codigo": "BUL",
+    "nome": "Bulgária"
+  },
+  {
+    "codigo": "BUR",
+    "nome": "Burundi"
+  },
+  {
+    "codigo": "BUT",
+    "nome": "Butão"
+  },
+  {
+    "codigo": "CAM",
+    "nome": "Camarões"
+  },
+  {
+    "codigo": "CAN",
+    "nome": "Canadá"
+  },
+  {
+    "codigo": "CAV",
+    "nome": "Cabo Verde"
+  },
+  {
+    "codigo": "CBD",
+    "nome": "Cambodja"
+  },
+  {
+    "codigo": "CHD",
+    "nome": "Chade"
+  },
+  {
+    "codigo": "CHL",
+    "nome": "Chile"
+  },
+  {
+    "codigo": "CHN",
+    "nome": "China"
+  },
+  {
+    "codigo": "CHP",
+    "nome": "Chipre"
+  },
+  {
+    "codigo": "CMF",
+    "nome": "Costa do Marfim"
+  },
+  {
+    "codigo": "CMR",
+    "nome": "Comoros"
+  },
+  {
+    "codigo": "CNG",
+    "nome": "Congo"
+  },
+  {
+    "codigo": "COK",
+    "nome": "Ilhas Cook"
+  },
+  {
+    "codigo": "COL",
+    "nome": "Colômbia"
+  },
+  {
+    "codigo": "CQT",
+    "nome": "Casaquistão"
+  },
+  {
+    "codigo": "CRC",
+    "nome": "Costa Rica"
+  },
+  {
+    "codigo": "CRN",
+    "nome": "Coreia do Norte"
+  },
+  {
+    "codigo": "CRO",
+    "nome": "Croácia"
+  },
+  {
+    "codigo": "CRS",
+    "nome": "Coreia do Sul"
+  },
+  {
+    "codigo": "CUB",
+    "nome": "Cuba"
+  },
+  {
+    "codigo": "CYM",
+    "nome": "Ilhas Cayman"
+  },
+  {
+    "codigo": "DIN",
+    "nome": "Dinamarca"
+  },
+  {
+    "codigo": "DJB",
+    "nome": "Djibuti"
+  },
+  {
+    "codigo": "DOM",
+    "nome": "Dominica"
+  },
+  {
+    "codigo": "EAU",
+    "nome": "Emiratos Árabes"
+  },
+  {
+    "codigo": "EGT",
+    "nome": "Egipto"
+  },
+  {
+    "codigo": "EQU",
+    "nome": "Equador"
+  },
+  {
+    "codigo": "ESC",
+    "nome": "Escócia"
+  },
+  {
+    "codigo": "ESP",
+    "nome": "Espanha"
+  },
+  {
+    "codigo": "EST",
+    "nome": "Estónia"
+  },
+  {
+    "codigo": "ETI",
+    "nome": "Etiópia"
+  },
+  {
+    "codigo": "EUA",
+    "nome": "Estados Unidos"
+  },
+  {
+    "codigo": "EVN",
+    "nome": "Eslovénia"
+  },
+  {
+    "codigo": "EVQ",
+    "nome": "Eslováquia"
+  },
+  {
+    "codigo": "FAR",
+    "nome": "Ilhas Faroé"
+  },
+  {
+    "codigo": "FIJ",
+    "nome": "Ilhas Fiji"
+  },
+  {
+    "codigo": "FIL",
+    "nome": "Filipinas"
+  },
+  {
+    "codigo": "FIN",
+    "nome": "Finlândia"
+  },
+  {
+    "codigo": "FLK",
+    "nome": "Ilhas Falkland"
+  },
+  {
+    "codigo": "FRA",
+    "nome": "França"
+  },
+  {
+    "codigo": "GAB",
+    "nome": "Gabão"
+  },
+  {
+    "codigo": "GBI",
+    "nome": "Guiné-Bissau"
+  },
+  {
+    "codigo": "GEO",
+    "nome": "Geórgia"
+  },
+  {
+    "codigo": "GMB",
+    "nome": "Gâmbia"
+  },
+  {
+    "codigo": "GNA",
+    "nome": "Gana"
+  },
+  {
+    "codigo": "GNE",
+    "nome": "Guiné"
+  },
+  {
+    "codigo": "GNQ",
+    "nome": "Guiné Equatorial"
+  },
+  {
+    "codigo": "GRE",
+    "nome": "Grécia"
+  },
+  {
+    "codigo": "GRN",
+    "nome": "Grenada"
+  },
+  {
+    "codigo": "GRO",
+    "nome": "Groenlândia"
+  },
+  {
+    "codigo": "GUA",
+    "nome": "Guatemala"
+  },
+  {
+    "codigo": "GUE",
+    "nome": "Guernsey"
+  },
+  {
+    "codigo": "GUI",
+    "nome": "Guiana"
+  },
+  {
+    "codigo": "GUM",
+    "nome": "Guam"
+  },
+  {
+    "codigo": "HOL",
+    "nome": "Holanda"
+  },
+  {
+    "codigo": "HON",
+    "nome": "Honduras"
+  },
+  {
+    "codigo": "HTI",
+    "nome": "Haiti"
+  },
+  {
+    "codigo": "HUN",
+    "nome": "Hungria"
+  },
+  {
+    "codigo": "IEM",
+    "nome": "Iémen"
+  },
+  {
+    "codigo": "ILN",
+    "nome": "Irlanda do Norte"
+  },
+  {
+    "codigo": "IND",
+    "nome": "Índia"
+  },
+  {
+    "codigo": "ING",
+    "nome": "Inglaterra"
+  },
+  {
+    "codigo": "IRL",
+    "nome": "Irlanda"
+  },
+  {
+    "codigo": "IRQ",
+    "nome": "Iraque"
+  },
+  {
+    "codigo": "ISL",
+    "nome": "Islândia"
+  },
+  {
+    "codigo": "ISR",
+    "nome": "Israel"
+  },
+  {
+    "codigo": "ITA",
+    "nome": "Itália"
+  },
+  {
+    "codigo": "JAM",
+    "nome": "Jamaica"
+  },
+  {
+    "codigo": "JAP",
+    "nome": "Japão"
+  },
+  {
+    "codigo": "JER",
+    "nome": "Jersey"
+  },
+  {
+    "codigo": "JOR",
+    "nome": "Jordânia"
+  },
+  {
+    "codigo": "JUG",
+    "nome": "Jugoslávia"
+  },
+  {
+    "codigo": "KIR",
+    "nome": "Kiribati"
+  },
+  {
+    "codigo": "KUW",
+    "nome": "Kuwait"
+  },
+  {
+    "codigo": "LAO",
+    "nome": "Laos"
+  },
+  {
+    "codigo": "LBA",
+    "nome": "Líbia"
+  },
+  {
+    "codigo": "LBE",
+    "nome": "Libéria"
+  },
+  {
+    "codigo": "LES",
+    "nome": "Lesoto"
+  },
+  {
+    "codigo": "LET",
+    "nome": "Letónia"
+  },
+  {
+    "codigo": "LIB",
+    "nome": "Líbano"
+  },
+  {
+    "codigo": "LIT",
+    "nome": "Lituânia"
+  },
+  {
+    "codigo": "LTS",
+    "nome": "Lichtenstein"
+  },
+  {
+    "codigo": "LUX",
+    "nome": "Luxemburgo"
+  },
+  {
+    "codigo": "MAC",
+    "nome": "Macedónia"
+  },
+  {
+    "codigo": "MAD",
+    "nome": "Madagáscar"
+  },
+  {
+    "codigo": "MAL",
+    "nome": "Malásia"
+  },
+  {
+    "codigo": "MAN",
+    "nome": "Ilha de Man"
+  },
+  {
+    "codigo": "MAR",
+    "nome": "Marrocos"
+  },
+  {
+    "codigo": "MEX",
+    "nome": "México"
+  },
+  {
+    "codigo": "MGL",
+    "nome": "Mongólia"
+  },
+  {
+    "codigo": "MIC",
+    "nome": "Ilhas Mícrones"
+  },
+  {
+    "codigo": "MLD",
+    "nome": "Maldivas"
+  },
+  {
+    "codigo": "MLI",
+    "nome": "Mali"
+  },
+  {
+    "codigo": "MLT",
+    "nome": "Malta"
+  },
+  {
+    "codigo": "MLW",
+    "nome": "Malawi"
+  },
+  {
+    "codigo": "MNG",
+    "nome": "Montenegro"
+  },
+  {
+    "codigo": "MOC",
+    "nome": "Moçambique"
+  },
+  {
+    "codigo": "MOL",
+    "nome": "Moldávia"
+  },
+  {
+    "codigo": "MON",
+    "nome": "Mónaco"
+  },
+  {
+    "codigo": "MRC",
+    "nome": "Ilhas Maurícias"
+  },
+  {
+    "codigo": "MRN",
+    "nome": "Ilhas Marianas"
+  },
+  {
+    "codigo": "MRS",
+    "nome": "Ilhas Marshall"
+  },
+  {
+    "codigo": "MRT",
+    "nome": "Mauritânia"
+  },
+  {
+    "codigo": "MTN",
+    "nome": "Martinica"
+  },
+  {
+    "codigo": "NAU",
+    "nome": "Nauru"
+  },
+  {
+    "codigo": "NEP",
+    "nome": "Nepal"
+  },
+  {
+    "codigo": "NGE",
+    "nome": "Níger"
+  },
+  {
+    "codigo": "NIC",
+    "nome": "Nicarágua"
+  },
+  {
+    "codigo": "NIG",
+    "nome": "Nigéria"
+  },
+  {
+    "codigo": "NMI",
+    "nome": "Namíbia"
+  },
+  {
+    "codigo": "NOR",
+    "nome": "Noruega"
+  },
+  {
+    "codigo": "NZE",
+    "nome": "Nova Zelândia"
+  },
+  {
+    "codigo": "OMA",
+    "nome": "Oman"
+  },
+  {
+    "codigo": "PAN",
+    "nome": "Panamá"
+  },
+  {
+    "codigo": "PAQ",
+    "nome": "Paquistão"
+  },
+  {
+    "codigo": "PAR",
+    "nome": "Paraguai"
+  },
+  {
+    "codigo": "PER",
+    "nome": "Perú"
+  },
+  {
+    "codigo": "PLN",
+    "nome": "Polinésia"
+  },
+  {
+    "codigo": "PNG",
+    "nome": "Papua Nova Guiné"
+  },
+  {
+    "codigo": "POL",
+    "nome": "Polónia"
+  },
+  {
+    "codigo": "POR",
+    "nome": "Portugal"
+  },
+  {
+    "codigo": "PRC",
+    "nome": "Porto Rico"
+  },
+  {
+    "codigo": "QAT",
+    "nome": "Qatar"
+  },
+  {
+    "codigo": "QUE",
+    "nome": "Quénia"
+  },
+  {
+    "codigo": "RCA",
+    "nome": "Rep. Centro-Africana"
+  },
+  {
+    "codigo": "RCH",
+    "nome": "República Checa"
+  },
+  {
+    "codigo": "RDO",
+    "nome": "República Dominicana"
+  },
+  {
+    "codigo": "ROM",
+    "nome": "Roménia"
+  },
+  {
+    "codigo": "RUA",
+    "nome": "Ruanda"
+  },
+  {
+    "codigo": "RUS",
+    "nome": "Rússia"
+  },
+  {
+    "codigo": "SAL",
+    "nome": "El Salvador"
+  },
+  {
+    "codigo": "SAM",
+    "nome": "Samoa"
+  },
+  {
+    "codigo": "SEN",
+    "nome": "Senegal"
+  },
+  {
+    "codigo": "SER",
+    "nome": "Sérvia"
+  },
+  {
+    "codigo": "SEY",
+    "nome": "Seycheles"
+  },
+  {
+    "codigo": "SHE",
+    "nome": "Santa Helena"
+  },
+  {
+    "codigo": "SIN",
+    "nome": "Singapura"
+  },
+  {
+    "codigo": "SIR",
+    "nome": "Síria"
+  },
+  {
+    "codigo": "SKN",
+    "nome": "St Kittis e Nevis"
+  },
+  {
+    "codigo": "SLE",
+    "nome": "Serra Leoa"
+  },
+  {
+    "codigo": "SLU",
+    "nome": "Santa Lúcia"
+  },
+  {
+    "codigo": "SMA",
+    "nome": "São Marino"
+  },
+  {
+    "codigo": "SMO",
+    "nome": "Samoa Ocidental"
+  },
+  {
+    "codigo": "SOL",
+    "nome": "Ilhas Solomão"
+  },
+  {
+    "codigo": "SOM",
+    "nome": "Somália"
+  },
+  {
+    "codigo": "SPR",
+    "nome": "St Pierre e Reunião"
+  },
+  {
+    "codigo": "SRI",
+    "nome": "Sri Lanka"
+  },
+  {
+    "codigo": "STP",
+    "nome": "São Tomé e Príncipe"
+  },
+  {
+    "codigo": "SUA",
+    "nome": "Suazilândia"
+  },
+  {
+    "codigo": "SUD",
+    "nome": "Sudão"
+  },
+  {
+    "codigo": "SUE",
+    "nome": "Suécia"
+  },
+  {
+    "codigo": "SUI",
+    "nome": "Suíça"
+  },
+  {
+    "codigo": "SUR",
+    "nome": "Suriname"
+  },
+  {
+    "codigo": "SVG",
+    "nome": "S Vicente e Grinalda"
+  },
+  {
+    "codigo": "TAI",
+    "nome": "Tailândia"
+  },
+  {
+    "codigo": "TAN",
+    "nome": "Tanzânia"
+  },
+  {
+    "codigo": "TIM",
+    "nome": "Timor"
+  },
+  {
+    "codigo": "TJQ",
+    "nome": "Tadiquistão"
+  },
+  {
+    "codigo": "TKM",
+    "nome": "Turkmenistão"
+  },
+  {
+    "codigo": "TND",
+    "nome": "Trinidad"
+  },
+  {
+    "codigo": "TNG",
+    "nome": "Tonga"
+  },
+  {
+    "codigo": "TOG",
+    "nome": "Togo"
+  },
+  {
+    "codigo": "TUN",
+    "nome": "Tunísia"
+  },
+  {
+    "codigo": "TUR",
+    "nome": "Turquia"
+  },
+  {
+    "codigo": "TVL",
+    "nome": "Tuvalu"
+  },
+  {
+    "codigo": "TWN",
+    "nome": "Taiwan"
+  },
+  {
+    "codigo": "UCR",
+    "nome": "Ucrânia"
+  },
+  {
+    "codigo": "UGA",
+    "nome": "Uganda"
+  },
+  {
+    "codigo": "URU",
+    "nome": "Uruguai"
+  },
+  {
+    "codigo": "UZB",
+    "nome": "Uzbequistão"
+  },
+  {
+    "codigo": "VGK",
+    "nome": "Ilhas Virgens (UK)"
+  },
+  {
+    "codigo": "VGS",
+    "nome": "Ilhas Virgens (USA)"
+  },
+  {
+    "codigo": "VNT",
+    "nome": "Vanuatu"
+  },
+  {
+    "codigo": "VNZ",
+    "nome": "Venezuela"
+  },
+  {
+    "codigo": "VTC",
+    "nome": "Vaticano"
+  },
+  {
+    "codigo": "VTM",
+    "nome": "Vietname"
+  },
+  {
+    "codigo": "WAL",
+    "nome": "País de Gales"
+  },
+  {
+    "codigo": "ZAI",
+    "nome": "Zaire"
+  },
+  {
+    "codigo": "ZAM",
+    "nome": "Zâmbia"
+  },
+  {
+    "codigo": "ZBW",
+    "nome": "Zimbabwe"
+  }
+]

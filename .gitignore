@@ -1,0 +1,14 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+server/saves/
+
+# Kept local only (not ours to publish / private notes)
+.claude/
+Planteis_Transfermarket/
+referencia/
+REGRAS-ELIFOOT.md
+server/dados/equipas.json
+server/dados/arbitros.json
+mockups/dados-equipas.js

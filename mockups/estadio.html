@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chicotada 2026 — Estádio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&family=Barlow+Condensed:wght@500;700&display=swap" rel="stylesheet">
+<script src="dados-equipas.js"></script>
+<style>
+  /*
+    Design "Estádio" com as cores da equipa do treinador.
+    O JS define, a partir das cores do clube (fundo/texto, como no Elifoot):
+      --acento         cor mais forte do clube
+      --acento-contra  texto legível por cima do acento
+      --led            versão clara do acento, para o placard e o modo escuro
+      --led-contra     texto legível por cima do led
+      --acento-escuro  versão escura do acento, para títulos no modo claro
+      --camisola-fundo / --camisola-texto  cores originais (escudo)
+  */
+  :root {
+    --acento: #2e7d32; --acento-contra: #fff; --led: #ff9800; --led-contra: #111; --acento-escuro: #1b5e20;
+    --camisola-fundo: #2e7d32; --camisola-texto: #fff;
+
+    /* Modo claro */
+    --pagina: #e8ebe8;
+    --relva-1: color-mix(in srgb, var(--acento) 16%, #ffffff);
+    --relva-2: color-mix(in srgb, var(--acento) 24%, #ffffff);
+    --painel: #ffffffe6;
+    --painel-borda: color-mix(in srgb, var(--acento) 25%, #ffffff);
+    --texto: #15181a;
+    --texto-suave: #5b6268;
+    --linha: #00000014;
+    --titulo: var(--acento-escuro);
+    --botao: var(--acento);
+    --botao-texto: var(--acento-contra);
+    --menu-fundo: #ffffffb3;
+    --menu-texto: var(--texto);
+    --selecao: color-mix(in srgb, var(--acento) 14%, transparent);
+  }
+  :root[data-modo="escuro"] {
+    --pagina: #060706;
+    --relva-1: color-mix(in srgb, var(--acento) 14%, #0a0b0a);
+    --relva-2: color-mix(in srgb, var(--acento) 22%, #0a0b0a);
+    --painel: #0b0c0bd9;
+    --painel-borda: color-mix(in srgb, var(--led) 25%, #000000);
+    --texto: #eceeed;
+    --texto-suave: #9aa29e;
+    --linha: #ffffff17;
+    --titulo: var(--led);
+    --botao: var(--led);
+    --botao-texto: var(--led-contra);
+    --menu-fundo: #00000080;
+    --menu-texto: #eceeed;
+    --selecao: color-mix(in srgb, var(--led) 16%, transparent);
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--pagina); color: var(--texto); font: 15px "Barlow Condensed", sans-serif; transition: background .3s; }
+
+  /* Barra da maqueta (não faz parte do jogo) */
+  .maqueta { position: sticky; top: 0; z-index: 10; background: #111; color: #fff; padding: 8px 16px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font: 14px system-ui, sans-serif; }
+  .maqueta select { font: inherit; padding: 4px 6px; }
+  .maqueta small { color: #aaa; }
+  .palco { padding: 24px 16px; display: grid; gap: 32px; }
+  .rotulo { font: 600 12px system-ui, sans-serif; text-transform: uppercase; letter-spacing: 1px; color: var(--texto-suave); margin-bottom: 6px; }
+
+  /* ---------- Ecrã ---------- */
+  .ecra { max-width: 1100px; margin: 0 auto; padding: 18px; border-radius: 14px; overflow: hidden;
+    background: repeating-linear-gradient(90deg, var(--relva-1) 0 60px, var(--relva-2) 60px 120px);
+    transition: background .3s; }
+
+  /* Placard: sempre escuro, em qualquer modo, como um placard de estádio */
+  .placard { background: #0d0d0d; border: 3px solid #2a2a2a; border-radius: 10px; padding: 10px 14px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .escudo { width: 34px; height: 34px; border-radius: 50%; flex: none; border: 2px solid #444;
+    background: linear-gradient(135deg, var(--camisola-fundo) 50%, var(--camisola-texto) 50%); }
+  .placard .clube { font: 800 22px Orbitron, sans-serif; color: var(--led); text-shadow: 0 0 8px color-mix(in srgb, var(--led) 60%, transparent); letter-spacing: 2px; }
+  .placard .info { font: 500 12px Orbitron, sans-serif; color: color-mix(in srgb, var(--led) 70%, #fff); margin-left: auto; }
+  .modo { font: 700 13px "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: 1px; border-radius: 999px; padding: 6px 12px; cursor: pointer;
+    background: #1d1d1d; color: #eee; border: 1px solid #444; }
+  .modo:hover { border-color: var(--led); }
+
+  .menu { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0; }
+  .menu a { color: var(--menu-texto); text-decoration: none; text-transform: uppercase; font-weight: 700; letter-spacing: 1px; padding: 6px 14px; border-radius: 999px; background: var(--menu-fundo); border: 1px solid var(--painel-borda); }
+  .menu a.ativo { background: var(--botao); color: var(--botao-texto); border-color: transparent; }
+
+  .conteudo { display: grid; grid-template-columns: 1fr 280px; gap: 12px; }
+  .lateral { display: grid; gap: 12px; align-content: start; }
+  @media (max-width: 800px) { .conteudo { grid-template-columns: 1fr; } .placard .info { margin-left: 0; } }
+
+  .painel { background: var(--painel); backdrop-filter: blur(4px); border: 1px solid var(--painel-borda); border-radius: 12px; padding: 14px; overflow-x: auto; }
+  .painel h3 { margin: 0 0 8px; text-transform: uppercase; letter-spacing: 2px; font-size: 15px; color: var(--titulo); }
+  .painel p { margin: 0; line-height: 1.5; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; color: var(--texto-suave); text-transform: uppercase; font-size: 12px; letter-spacing: 1px; padding: 6px; border-bottom: 1px solid var(--linha); }
+  td { padding: 5px 6px; border-bottom: 1px solid var(--linha); font-size: 16px; white-space: nowrap; }
+  .n { text-align: right; }
+  tr.sel td { background: var(--selecao); }
+  .titular { color: var(--titulo); }
+
+  .pos { display: inline-block; width: 36px; text-align: center; border-radius: 4px; font-weight: 700; font-size: 12px; color: #111; }
+  .pos-GR { background: #ffe14d; } .pos-DEF { background: #90caf9; } .pos-MED { background: #a5d6a7; } .pos-AV { background: #ef9a9a; }
+  .forca-barra { display: inline-block; height: 8px; vertical-align: middle; border-radius: 4px; background: linear-gradient(90deg, var(--acento), var(--led)); }
+
+  .ecra button:not(.modo) { font: 700 14px "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: 1px; background: var(--botao); color: var(--botao-texto); border: 0; border-radius: 999px; padding: 8px 18px; cursor: pointer; }
+  .ecra button.sec { background: transparent; color: var(--texto); border: 1px solid var(--painel-borda); }
+  .acoes { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+
+  .jogos { display: grid; gap: 6px; }
+  .jogo { display: grid; grid-template-columns: 1fr 76px 1fr; align-items: center; background: #0d0d0d; color: #eee; border-radius: 8px; padding: 8px 12px; font-size: 17px; }
+  .jogo.meu { outline: 2px solid var(--led); }
+  .jogo .casa { text-align: right; }
+  .jogo .res { text-align: center; font: 800 20px Orbitron, sans-serif; color: var(--led); text-shadow: 0 0 6px var(--led); }
+  .marcadores { grid-column: 1 / -1; font-size: 13px; color: #aaa; text-align: center; }
+  .minuto { font: 800 22px Orbitron, sans-serif; color: var(--titulo); }
+  .golo-novo { animation: piscar 1s 3; }
+  @keyframes piscar { 50% { opacity: .2; } }
+  .sobe td:first-child { box-shadow: inset 4px 0 #2ecc40; } .desce td:first-child { box-shadow: inset 4px 0 #ff3b30; }
+</style>
+</head>
+<body>
+  <div class="maqueta">
+    <strong>Maqueta · Estádio</strong>
+    <label>Equipa do treinador: <select id="equipa"></select></label>
+    <small>Muda a equipa para ver as cores a mudar. Força, golos e resultados são inventados.</small>
+  </div>
+  <div class="palco" id="palco"></div>
+
+<script>
+const MENU = ['Plantel', 'Tática', 'Mercado', 'Finanças', 'Classificação', 'Jogar'];
+
+// ---------- Cores ----------
+const hexParaRgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const rgbParaHex = (c) => '#' + c.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
+const luminancia = (h) => {
+  const [r, g, b] = hexParaRgb(h).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const saturacao = (h) => { const c = hexParaRgb(h); return (Math.max(...c) - Math.min(...c)) / 255; };
+const misturar = (h, alvo, t) => rgbParaHex(hexParaRgb(h).map((v, i) => v + (hexParaRgb(alvo)[i] - v) * t));
+const contraste = (h) => (luminancia(h) > 0.4 ? '#111111' : '#ffffff');
+function clarear(h, minimo) { let c = h; for (let t = 0.1; luminancia(c) < minimo && t <= 1; t += 0.1) c = misturar(h, '#ffffff', t); return c; }
+function escurecer(h, maximo) { let c = h; for (let t = 0.1; luminancia(c) > maximo && t <= 1; t += 0.1) c = misturar(h, '#000000', t); return c; }
+
+function aplicarCores(cores) {
+  // O acento é a cor mais viva do clube; equipas a preto e branco ficam em tons neutros
+  const acento = saturacao(cores.texto) > saturacao(cores.fundo) + 0.2 ? cores.texto : cores.fundo;
+  const led = clarear(acento, 0.3);
+  const s = document.documentElement.style;
+  s.setProperty('--acento', acento);
+  s.setProperty('--acento-contra', contraste(acento));
+  s.setProperty('--led', led);
+  s.setProperty('--led-contra', contraste(led));
+  s.setProperty('--acento-escuro', escurecer(acento, 0.12));
+  s.setProperty('--camisola-fundo', cores.fundo);
+  s.setProperty('--camisola-texto', cores.texto);
+}
+
+// ---------- Modo escuro (disponível em todos os ecrãs) ----------
+function modoAtual() { return document.documentElement.dataset.modo === 'escuro' ? 'escuro' : 'claro'; }
+function definirModo(modo) {
+  document.documentElement.dataset.modo = modo;
+  document.querySelectorAll('.modo').forEach((b) => (b.textContent = modo === 'escuro' ? '☀ Modo claro' : '☾ Modo escuro'));
+  try { localStorage.setItem('chicotada-modo', modo); } catch {}
+}
+document.addEventListener('click', (e) => {
+  if (e.target.closest('.modo')) definirModo(modoAtual() === 'escuro' ? 'claro' : 'escuro');
+});
+
+// ---------- Dados de exemplo ----------
+// Gerador pseudo-aleatório com semente, para os números não mudarem a cada render
+function aleatorio(semente) { let x = semente; return () => ((x = (x * 9301 + 49297) % 233280) / 233280); }
+
+function forcaJogador(equipa, i) {
+  const r = aleatorio(equipa.id * 31 + i);
+  return Math.max(5, Math.min(50, Math.round(equipa.nivel * 1.8 + 6 + r() * 12 - 4)));
+}
+
+const posicao = (p) => `<span class="pos pos-${p}">${p}</span>`;
+const barra = (f) => `<span class="forca-barra" style="width:${f * 1.6}px"></span> ${f}`;
+
+function placard(equipa, ativo) {
+  return `
+    <header class="placard">
+      <span class="escudo" title="Cores do clube"></span>
+      <span class="clube">${equipa.curto.toUpperCase()}</span>
+      <span class="info">${DIVISOES[equipa.divisao]} · 2026/27 · Jornada 10 · 12.400.000 €</span>
+      <button class="modo" type="button"></button>
+    </header>
+    <nav class="menu">${MENU.map((m) => `<a href="#" class="${m === ativo ? 'ativo' : ''}">${m}</a>`).join('')}</nav>`;
+}
+
+function ecraPlantel(eq) {
+  const r = aleatorio(eq.id);
+  const linhas = eq.jogadores.map(([p, nome, pais], i) => `
+    <tr class="${i === 9 ? 'sel' : ''}"><td class="titular">${i < 11 ? '●' : ''}</td><td>${posicao(p)}</td><td>${nome}</td><td>${pais}</td>
+    <td class="n">${18 + Math.floor(r() * 16)}</td><td>${barra(forcaJogador(eq, i))}</td><td class="n">${p === 'AV' ? Math.floor(r() * 7) : Math.floor(r() * 2)}</td></tr>`).join('');
+  const adversario = companheiros(eq)[1];
+  return `${placard(eq, 'Plantel')}
+    <div class="conteudo">
+      <div class="painel"><h3>Plantel (${eq.jogadores.length}/20)</h3>
+        <table><thead><tr><th></th><th>Pos</th><th>Nome</th><th>Nac</th><th class="n">Idade</th><th>Força</th><th class="n">Golos</th></tr></thead>
+        <tbody>${linhas}</tbody></table></div>
+      <div class="lateral">
+        <div class="painel"><h3>Próximo jogo</h3><p>Jornada 10 · Em casa<br><b>${eq.curto} – ${adversario.curto}</b><br>Árbitro: Artur Soares Dias</p></div>
+        <div class="painel"><h3>Tática</h3><p>4-3-3 · Força do 11: <b>${(eq.nivel * 1.8 + 8).toFixed(1)}</b></p></div>
+        <div class="painel"><h3>Treinadores</h3><p>Marco (${eq.curto}) — <b>a decidir…</b><br>Rui — <b>pronto ✓</b><br>Tiago — <b>pronto ✓</b></p>
+          <div class="acoes"><button>Pronto</button><button class="sec">11 automático</button></div></div>
+      </div>
+    </div>`;
+}
+
+function companheiros(eq) {
+  return [eq, ...EQUIPAS.filter((e) => e.divisao === eq.divisao && e.id !== eq.id)];
+}
+
+function jogosDaJornada(eq) {
+  const equipas = companheiros(eq);
+  const jogos = [];
+  for (let i = 0; i < equipas.length; i += 2) {
+    const r = aleatorio(equipas[i].id + equipas[i + 1].id);
+    const golos = [];
+    const n = Math.floor(r() * 5);
+    for (let k = 0; k < n; k++) {
+      const lado = r() < 0.55 ? 'c' : 'f';
+      const quem = lado === 'c' ? equipas[i] : equipas[i + 1];
+      const avancados = quem.jogadores.filter((j) => j[0] !== 'GR');
+      golos.push([1 + Math.floor(r() * 90), lado, avancados[Math.floor(r() * avancados.length)][1].split(' ').slice(-1)[0]]);
+    }
+    golos.sort((a, b) => a[0] - b[0]);
+    jogos.push({ casa: equipas[i], fora: equipas[i + 1], golos });
+  }
+  return jogos;
+}
+
+function ecraJornada(eq) {
+  const jogos = jogosDaJornada(eq).map((j, i) => `
+    <div class="jogo ${i === 0 ? 'meu' : ''}" data-jogo="${i}"><span class="casa">${j.casa.curto}</span><span class="res">0 - 0</span><span class="fora">${j.fora.curto}</span>
+    <span class="marcadores"></span></div>`).join('');
+  return `${placard(eq, 'Jogar')}
+    <div class="conteudo">
+      <div class="painel"><h3>Jornada 10 · ${DIVISOES[eq.divisao]} · <span class="minuto">0'</span></h3><div class="jogos">${jogos}</div></div>
+      <div class="lateral">
+        <div class="painel"><h3>Outras divisões</h3><p>${DIVISOES.filter((_, i) => i !== eq.divisao).map((d) => `${d} · 4 jogos`).join('<br>')}</p></div>
+        <div class="painel"><h3>Intervalo</h3><p>Aos 45' podes fazer até 3 substituições.</p>
+          <div class="acoes"><button>Substituições</button><button class="sec">Acelerar</button></div></div>
+      </div>
+    </div>`;
+}
+
+function ecraClassificacao(eq) {
+  const tabela = companheiros(eq).map((e) => {
+    const r = aleatorio(e.id * 7);
+    const v = Math.floor(r() * 4) + Math.round(e.nivel / 6), em = Math.floor(r() * 3);
+    const d = Math.max(0, 9 - v - em), gm = v * 2 + em + Math.floor(r() * 4), gs = d * 2 + em + Math.floor(r() * 3);
+    return { e, v, em, d: 9 - Math.min(9, v + em) , gm, gs, p: Math.min(9, v) * 3 + em };
+  }).sort((a, b) => b.p - a.p || (b.gm - b.gs) - (a.gm - a.gs));
+  const linhas = tabela.map(({ e, v, em, d, gm, gs, p }, i) => `
+    <tr class="${i < 2 ? 'sobe' : ''} ${i > 5 ? 'desce' : ''} ${e.id === eq.id ? 'sel' : ''}">
+    <td>${i + 1}</td><td>${e.curto}</td><td class="n">9</td><td class="n">${Math.min(9, v)}</td><td class="n">${em}</td><td class="n">${d}</td>
+    <td class="n">${gm}</td><td class="n">${gs}</td><td class="n">${gm - gs > 0 ? '+' : ''}${gm - gs}</td><td class="n"><b>${p}</b></td></tr>`).join('');
+  return `${placard(eq, 'Classificação')}
+    <div class="conteudo">
+      <div class="painel"><h3>${DIVISOES[eq.divisao]}</h3>
+        <table><thead><tr><th>#</th><th>Equipa</th><th class="n">J</th><th class="n">V</th><th class="n">E</th><th class="n">D</th><th class="n">GM</th><th class="n">GS</th><th class="n">DG</th><th class="n">P</th></tr></thead>
+        <tbody>${linhas}</tbody></table></div>
+      <div class="lateral">
+        <div class="painel"><h3>Legenda</h3><p>1º e 2º: sobem de divisão (ou campeão)<br>7º e 8º: descem de divisão</p></div>
+      </div>
+    </div>`;
+}
+
+function ecraMercado(eq) {
+  const outros = EQUIPAS.filter((e) => e.id !== eq.id && Math.abs(e.divisao - eq.divisao) <= 1).slice(0, 5);
+  const linhas = outros.map((o, i) => {
+    const [p, nome] = o.jogadores[(i * 3 + 2) % o.jogadores.length];
+    const f = forcaJogador(o, i * 3 + 2);
+    const base = Math.round(f * f * 4000 / 10000) * 10000;
+    return `<tr class="${i === 0 ? 'sel' : ''}"><td>${posicao(p)}</td><td>${nome}</td><td>${o.curto}</td><td>${barra(f)}</td>
+      <td class="n">${base.toLocaleString('pt-PT')} €</td><td class="n"><b>${Math.round(base * 1.2).toLocaleString('pt-PT')} €</b></td></tr>`;
+  }).join('');
+  return `${placard(eq, 'Mercado')}
+    <div class="conteudo">
+      <div class="painel"><h3>Leilões a decorrer</h3>
+        <table><thead><tr><th>Pos</th><th>Jogador</th><th>Clube</th><th>Força</th><th class="n">Base</th><th class="n">Licitação</th></tr></thead>
+        <tbody>${linhas}</tbody></table>
+        <div class="acoes"><button>Licitar</button><button class="sec">Pôr jogador à venda</button></div></div>
+      <div class="lateral">
+        <div class="painel"><h3>Finanças</h3><p>Saldo: <b>12.400.000 €</b><br>Salários/jornada: 310.000 €<br>Última bilheteira: 640.000 €</p></div>
+        <div class="painel"><h3>Proposta recebida</h3><p>Oferecem <b>4.500.000 €</b> por ${eq.jogadores[2][1]}.</p>
+          <div class="acoes"><button>Aceitar</button><button class="sec">Recusar</button></div></div>
+      </div>
+    </div>`;
+}
+
+const ECRAS = [
+  ['Plantel (o turno do treinador)', ecraPlantel],
+  ['Jornada ao vivo', ecraJornada],
+  ['Classificação', ecraClassificacao],
+  ['Mercado e leilões', ecraMercado],
+];
+
+// ---------- Render ----------
+const palco = document.getElementById('palco');
+const seletor = document.getElementById('equipa');
+let jogosAtuais = [];
+
+function mostrar(id) {
+  const eq = EQUIPAS.find((e) => e.id === id);
+  aplicarCores(eq.cores);
+  jogosAtuais = jogosDaJornada(eq);
+  palco.innerHTML = ECRAS.map(([titulo, fn]) => `<div><div class="rotulo">${titulo}</div><section class="ecra">${fn(eq)}</section></div>`).join('');
+  definirModo(modoAtual());
+  try { localStorage.setItem('chicotada-equipa', id); } catch {}
+}
+
+DIVISOES.forEach((nomeDiv, d) => {
+  const grupo = document.createElement('optgroup');
+  grupo.label = nomeDiv;
+  EQUIPAS.filter((e) => e.divisao === d).forEach((e) => grupo.appendChild(new Option(e.nome, e.id)));
+  seletor.appendChild(grupo);
+});
+seletor.onchange = () => mostrar(Number(seletor.value));
+
+// Jornada ao vivo: o minuto avança e os golos aparecem quando acontecem
+let minuto = 0;
+setInterval(() => {
+  minuto = minuto >= 95 ? 0 : minuto + 1;
+  const m = Math.min(minuto, 90);
+  document.querySelectorAll('.minuto').forEach((el) => (el.textContent = minuto > 90 ? 'Final' : m === 45 ? 'Intervalo' : `${m}'`));
+  jogosAtuais.forEach((j, i) => {
+    const marcados = j.golos.filter(([min]) => min <= m);
+    const c = marcados.filter((g) => g[1] === 'c').length;
+    document.querySelectorAll(`[data-jogo="${i}"]`).forEach((el) => {
+      const res = el.querySelector('.res');
+      const novo = `${c} - ${marcados.length - c}`;
+      if (res.textContent !== novo) {
+        res.textContent = novo;
+        if (marcados.length) { res.classList.remove('golo-novo'); void res.offsetWidth; res.classList.add('golo-novo'); }
+      }
+      el.querySelector('.marcadores').textContent = marcados.map(([min, , nome]) => `${nome} ${min}'`).join(' · ');
+    });
+  });
+}, 250);
+
+let modoGuardado = 'claro', equipaGuardada = 294;
+try {
+  modoGuardado = localStorage.getItem('chicotada-modo') ?? 'claro';
+  equipaGuardada = Number(localStorage.getItem('chicotada-equipa')) || 294;
+} catch {}
+document.documentElement.dataset.modo = modoGuardado;
+seletor.value = equipaGuardada;
+mostrar(equipaGuardada);
+</script>
+</body>
+</html>

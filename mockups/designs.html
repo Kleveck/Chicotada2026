@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chicotada 2026 — Maquetas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=VT323&family=Playfair+Display:wght@700;900&family=Orbitron:wght@500;800&family=Barlow+Condensed:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  /* ---------- Página de escolha ---------- */
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, system-ui, sans-serif; background: #e9e9ee; color: #111; }
+  .seletor { position: sticky; top: 0; z-index: 10; background: #111; color: #fff; padding: 10px 16px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .seletor strong { margin-right: 8px; }
+  .seletor button { font: inherit; border: 1px solid #555; background: #222; color: #fff; padding: 6px 12px; border-radius: 6px; cursor: pointer; }
+  .seletor button.ativo { background: #fff; color: #111; }
+  .descricao { padding: 12px 16px; font-size: 14px; background: #fff; border-bottom: 1px solid #ccc; }
+  .palco { padding: 24px 16px; display: grid; gap: 32px; }
+  .rotulo { font: 600 13px Inter, sans-serif; text-transform: uppercase; letter-spacing: 1px; color: #666; margin-bottom: 6px; }
+  .ecra { max-width: 1100px; width: 100%; margin: 0 auto; overflow: hidden; }
+  .ecra table { width: 100%; border-collapse: collapse; }
+  .ecra td.n, .ecra th.n { text-align: right; }
+  .conteudo { display: grid; grid-template-columns: 1fr 280px; gap: 12px; }
+  @media (max-width: 800px) { .conteudo { grid-template-columns: 1fr; } }
+  .jogos { display: grid; gap: 6px; }
+  .jogo { display: grid; grid-template-columns: 1fr 70px 1fr; align-items: center; }
+  .jogo .casa { text-align: right; } .jogo .res { text-align: center; }
+  .marcadores { grid-column: 1 / -1; font-size: 0.85em; opacity: .8; text-align: center; }
+  .golo-novo { animation: piscar 1s 3; }
+  @keyframes piscar { 50% { opacity: .2; } }
+  .acoes { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .forca-barra { display: inline-block; height: 8px; vertical-align: middle; }
+
+  /* =========================================================
+     1. CLÁSSICO 98 — fiel ao Elifoot original (Windows 95)
+     ========================================================= */
+  .t1 .ecra { background: #000080; padding: 10px; font: 12px Tahoma, "MS Sans Serif", sans-serif; color: #000; }
+  .t1 .barra { background: linear-gradient(90deg, #000080, #1084d0); color: #fff; font-weight: bold; padding: 3px 6px; display: flex; justify-content: space-between; border: 2px outset #c0c0c0; }
+  .t1 .menu { background: #c0c0c0; padding: 4px; display: flex; gap: 4px; flex-wrap: wrap; border: 2px outset #fff; }
+  .t1 .menu a { padding: 3px 10px; border: 2px outset #fff; background: #c0c0c0; color: #000; text-decoration: none; }
+  .t1 .menu a.ativo { border-style: inset; background: #d4d0c8; }
+  .t1 .conteudo { background: #c0c0c0; padding: 8px; border: 2px outset #fff; margin-top: 4px; }
+  .t1 .painel { background: #c0c0c0; border: 2px groove #fff; padding: 6px; }
+  .t1 .painel h3 { margin: -6px -6px 6px; background: #000080; color: #ff0; font-size: 12px; padding: 2px 6px; }
+  .t1 table { background: #fff; border: 2px inset #fff; }
+  .t1 th { background: #c0c0c0; border: 1px outset #fff; padding: 2px 4px; text-align: left; }
+  .t1 td { padding: 1px 4px; border-bottom: 1px solid #e0e0e0; }
+  .t1 tr.sel td { background: #000080; color: #fff; }
+  .t1 .pos-GR { color: #008000; } .t1 .pos-DEF { color: #0000c0; } .t1 .pos-MED { color: #808000; } .t1 .pos-AV { color: #c00000; }
+  .t1 .forca-barra { background: #008000; }
+  .t1 .ecra button { font: inherit; background: #c0c0c0; border: 2px outset #fff; padding: 3px 12px; }
+  .t1 .jogo { background: #fff; border: 1px solid #808080; padding: 2px 6px; }
+  .t1 .res { background: #000; color: #0f0; font: bold 14px "Courier New", monospace; }
+  .t1 .sobe td:first-child { background: #9f9; } .t1 .desce td:first-child { background: #f99; }
+  .t1 .minuto { color: #ff0; font-weight: bold; }
+
+  /* =========================================================
+     2. MODERNO ESCURO — dashboard tipo app de resultados
+     ========================================================= */
+  .t2 .ecra { background: #0d1117; color: #e6edf3; font: 14px Inter, sans-serif; border-radius: 16px; display: grid; grid-template-columns: 190px 1fr; grid-template-rows: auto 1fr; }
+  .t2 .barra { grid-column: 2; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #21262d; }
+  .t2 .barra .clube { font-size: 20px; font-weight: 800; }
+  .t2 .barra .info { color: #8b949e; font-size: 13px; }
+  .t2 .menu { grid-row: 1 / 3; grid-column: 1; background: #010409; padding: 20px 10px; display: flex; flex-direction: column; gap: 4px; }
+  .t2 .menu::before { content: "CHICOTADA"; font-weight: 800; color: #a3e635; letter-spacing: 2px; padding: 0 10px 16px; }
+  .t2 .menu a { color: #8b949e; text-decoration: none; padding: 9px 12px; border-radius: 8px; }
+  .t2 .menu a.ativo { background: #161b22; color: #a3e635; }
+  .t2 .conteudo { grid-column: 2; padding: 20px; }
+  .t2 .painel { background: #161b22; border: 1px solid #21262d; border-radius: 12px; padding: 14px; }
+  .t2 .painel h3 { margin: 0 0 10px; font-size: 13px; color: #8b949e; text-transform: uppercase; letter-spacing: 1px; }
+  .t2 th { color: #8b949e; font-weight: 600; font-size: 12px; text-align: left; padding: 8px 6px; border-bottom: 1px solid #21262d; }
+  .t2 td { padding: 8px 6px; border-bottom: 1px solid #21262d; }
+  .t2 tr.sel td { background: #1c2a12; }
+  .t2 .pos { display: inline-block; min-width: 34px; text-align: center; border-radius: 6px; font-size: 11px; font-weight: 700; padding: 2px 4px; }
+  .t2 .pos-GR { background: #f59e0b33; color: #fbbf24; } .t2 .pos-DEF { background: #3b82f633; color: #60a5fa; }
+  .t2 .pos-MED { background: #22c55e33; color: #4ade80; } .t2 .pos-AV { background: #ef444433; color: #f87171; }
+  .t2 .forca-barra { background: #a3e635; border-radius: 4px; }
+  .t2 .ecra button { font: 600 13px Inter, sans-serif; background: #a3e635; color: #0d1117; border: 0; border-radius: 8px; padding: 9px 16px; }
+  .t2 .ecra button.sec { background: #21262d; color: #e6edf3; }
+  .t2 .jogo { background: #0d1117; border-radius: 10px; padding: 10px 12px; }
+  .t2 .res { font-size: 20px; font-weight: 800; }
+  .t2 .sobe td:first-child { box-shadow: inset 3px 0 #a3e635; } .t2 .desce td:first-child { box-shadow: inset 3px 0 #ef4444; }
+  .t2 .minuto { color: #a3e635; font-weight: 800; }
+  @media (max-width: 800px) { .t2 .ecra { grid-template-columns: 1fr; } .t2 .menu { grid-row: auto; flex-direction: row; overflow-x: auto; } .t2 .menu::before { display: none; } .t2 .barra, .t2 .conteudo { grid-column: 1; } }
+
+  /* =========================================================
+     3. JORNAL DESPORTIVO — papel, serifas, manchetes
+     ========================================================= */
+  .t3 .ecra { background: #f4efe4; color: #1a1a1a; font: 15px Georgia, serif; padding: 20px 24px; box-shadow: 0 2px 12px #0002; }
+  .t3 .barra { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 4px double #1a1a1a; padding-bottom: 6px; }
+  .t3 .barra .clube { font: 900 34px "Playfair Display", serif; letter-spacing: -1px; }
+  .t3 .barra .clube::before { content: "CHICOTADA · "; color: #c8102e; }
+  .t3 .barra .info { font-style: italic; font-size: 13px; }
+  .t3 .menu { display: flex; gap: 18px; flex-wrap: wrap; border-bottom: 1px solid #1a1a1a; padding: 6px 0; font: 700 12px Inter, sans-serif; text-transform: uppercase; letter-spacing: 1px; }
+  .t3 .menu a { color: #1a1a1a; text-decoration: none; }
+  .t3 .menu a.ativo { color: #c8102e; }
+  .t3 .conteudo { margin-top: 14px; gap: 24px; }
+  .t3 .painel h3 { font: 700 20px "Playfair Display", serif; margin: 0 0 8px; border-bottom: 2px solid #c8102e; display: inline-block; }
+  .t3 .conteudo > .painel + .painel { border-left: 1px solid #1a1a1a55; padding-left: 20px; }
+  .t3 th { font: 700 11px Inter, sans-serif; text-transform: uppercase; text-align: left; border-bottom: 2px solid #1a1a1a; padding: 4px; }
+  .t3 td { padding: 5px 4px; border-bottom: 1px dotted #1a1a1a66; }
+  .t3 tr.sel td { background: #e8dfcc; }
+  .t3 .pos { font: 700 11px Inter, sans-serif; }
+  .t3 .forca-barra { background: #1a1a1a; }
+  .t3 .ecra button { font: 700 12px Inter, sans-serif; text-transform: uppercase; letter-spacing: 1px; background: #1a1a1a; color: #f4efe4; border: 0; padding: 8px 14px; }
+  .t3 .ecra button.sec { background: transparent; color: #1a1a1a; border: 1px solid #1a1a1a; }
+  .t3 .jogo { border-bottom: 1px dotted #1a1a1a66; padding: 6px 0; font-size: 17px; }
+  .t3 .res { font: 900 22px "Playfair Display", serif; }
+  .t3 .sobe td:first-child { color: #1a7f37; font-weight: bold; } .t3 .desce td:first-child { color: #c8102e; font-weight: bold; }
+  .t3 .minuto { font: 900 28px "Playfair Display", serif; color: #c8102e; }
+  .t3 .conteudo > .painel + .painel { border-left: 0; padding-left: 0; }
+  @media (min-width: 801px) { .t3 .conteudo > .painel + .painel { border-left: 1px solid #1a1a1a55; padding-left: 20px; } }
+
+  /* =========================================================
+     4. TELETEXTO — RTP Teletexto / CRT, tudo em maiúsculas
+     ========================================================= */
+  .t4 .ecra { background: #000; color: #fff; font: 20px/1.1 VT323, monospace; padding: 16px; text-transform: uppercase; border: 12px solid #222; border-radius: 18px; box-shadow: inset 0 0 60px #0f04; }
+  .t4 .barra { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px; }
+  .t4 .conteudo { grid-template-columns: 1fr 340px; }
+  @media (max-width: 800px) { .t4 .conteudo { grid-template-columns: 1fr; } }
+  .t2 .barra { flex-wrap: wrap; gap: 4px; }
+  .t4 .barra .clube { background: #00f; color: #ff0; padding: 0 10px; }
+  .t4 .barra .info { color: #0ff; }
+  .t4 .menu { display: flex; flex-wrap: wrap; margin: 8px 0; }
+  .t4 .menu a { text-decoration: none; padding: 0 10px; color: #000; }
+  .t4 .menu a:nth-child(6n+1) { background: #f00; } .t4 .menu a:nth-child(6n+2) { background: #0f0; }
+  .t4 .menu a:nth-child(6n+3) { background: #ff0; } .t4 .menu a:nth-child(6n+4) { background: #0ff; }
+  .t4 .menu a:nth-child(6n+5) { background: #f0f; } .t4 .menu a:nth-child(6n+6) { background: #fff; }
+  .t4 .menu a.ativo { outline: 2px solid #fff; outline-offset: -2px; color: #fff; background: #000; }
+  .t4 .painel h3 { margin: 0 0 6px; background: #0ff; color: #000; font-weight: normal; padding: 0 8px; font-size: 22px; }
+  .t4 th { color: #0ff; text-align: left; font-weight: normal; padding: 0 6px; }
+  .t4 td { padding: 0 6px; }
+  .t4 tr.sel td { background: #ff0; color: #000; }
+  .t4 .pos-GR { color: #ff0; } .t4 .pos-DEF { color: #0ff; } .t4 .pos-MED { color: #0f0; } .t4 .pos-AV { color: #f0f; }
+  .t4 .forca-barra { background: #0f0; height: 12px; }
+  .t4 .ecra button { font: inherit; text-transform: uppercase; background: #00f; color: #fff; border: 0; padding: 0 12px; }
+  .t4 .ecra button.sec { background: #f00; }
+  .t4 .res { color: #ff0; }
+  .t4 .sobe td:first-child { color: #0f0; } .t4 .desce td:first-child { color: #f00; }
+  .t4 .minuto { color: #f00; }
+  .t4 .marcadores { color: #0ff; opacity: 1; }
+
+  /* =========================================================
+     5. ESTÁDIO — relvado, placard LED, painéis de vidro
+     ========================================================= */
+  .t5 .ecra { color: #fff; font: 15px "Barlow Condensed", sans-serif; padding: 18px; border-radius: 14px;
+    background: repeating-linear-gradient(90deg, #2e7d32 0 60px, #388e3c 60px 120px); }
+  .t5 .barra { background: #111; border: 3px solid #333; border-radius: 10px; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; }
+  .t5 .barra .clube { font: 800 22px Orbitron, sans-serif; color: #ff9800; text-shadow: 0 0 8px #ff9800aa; letter-spacing: 2px; }
+  .t5 .barra .info { font: 500 13px Orbitron, sans-serif; color: #ffcc80; }
+  .t5 .menu { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0; }
+  .t5 .menu a { color: #fff; text-decoration: none; text-transform: uppercase; font-weight: 700; letter-spacing: 1px; padding: 6px 14px; border-radius: 999px; background: #0005; border: 1px solid #fff4; }
+  .t5 .menu a.ativo { background: #fff; color: #1b5e20; }
+  .t5 .painel { background: #0b2b0fcc; backdrop-filter: blur(4px); border: 1px solid #ffffff33; border-radius: 12px; padding: 14px; }
+  .t5 .painel h3 { margin: 0 0 8px; text-transform: uppercase; letter-spacing: 2px; font-size: 15px; color: #c5e1a5; }
+  .t5 th { text-align: left; color: #c5e1a5; text-transform: uppercase; font-size: 12px; letter-spacing: 1px; padding: 6px; border-bottom: 1px solid #fff3; }
+  .t5 td { padding: 6px; border-bottom: 1px solid #ffffff1a; font-size: 16px; }
+  .t5 tr.sel td { background: #ffffff22; }
+  .t5 .pos { display: inline-block; width: 36px; text-align: center; border-radius: 4px; font-weight: 700; font-size: 12px; color: #111; }
+  .t5 .pos-GR { background: #ffeb3b; } .t5 .pos-DEF { background: #90caf9; } .t5 .pos-MED { background: #a5d6a7; } .t5 .pos-AV { background: #ef9a9a; }
+  .t5 .forca-barra { background: linear-gradient(90deg, #ff9800, #ffeb3b); border-radius: 4px; }
+  .t5 .ecra button { font: 700 14px "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: 1px; background: #ff9800; color: #111; border: 0; border-radius: 999px; padding: 8px 18px; }
+  .t5 .ecra button.sec { background: #fff; color: #1b5e20; }
+  .t5 .jogo { background: #111; border-radius: 8px; padding: 8px 12px; font-size: 17px; }
+  .t5 .res { font: 800 20px Orbitron, sans-serif; color: #ff9800; text-shadow: 0 0 6px #ff9800; }
+  .t5 .sobe td:first-child { box-shadow: inset 4px 0 #76ff03; } .t5 .desce td:first-child { box-shadow: inset 4px 0 #ff1744; }
+  .t5 .minuto { font: 800 26px Orbitron, sans-serif; color: #ff9800; text-shadow: 0 0 8px #ff9800; }
+</style>
+</head>
+<body>
+  <div class="seletor" id="seletor"><strong>Chicotada 2026 · Maquetas</strong></div>
+  <div class="descricao" id="descricao"></div>
+  <div class="palco" id="palco"></div>
+
+<script>
+const TEMAS = [
+  { id: 't1', nome: '1. Clássico 98', desc: 'Fiel ao Elifoot original: janelas cinzentas do Windows 95 sobre fundo azul, resultados em verde fosforescente. Máxima nostalgia.' },
+  { id: 't2', nome: '2. Moderno escuro', desc: 'Dashboard escuro tipo app de resultados (SofaScore/FotMob), menu lateral, cartões e etiquetas de posição coloridas.' },
+  { id: 't3', nome: '3. Jornal desportivo', desc: 'Página de jornal desportivo: papel creme, manchetes em serifa, vermelho de destaque. Ler a jornada como se fosse a edição de segunda-feira.' },
+  { id: 't4', nome: '4. Teletexto', desc: 'Inspirado no Teletexto da RTP dos anos 90: fundo preto, blocos de cor e letra pixelizada, tudo em maiúsculas.' },
+  { id: 't5', nome: '5. Estádio', desc: 'Relvado às riscas como fundo, placard eletrónico com LEDs cor-de-laranja e painéis de vidro escuro.' },
+];
+
+const MENU = ['Plantel', 'Tática', 'Mercado', 'Finanças', 'Classificação', 'Jogar'];
+
+const PLANTEL = [
+  ['GR','Anatoliy Trubin','UCR',38,25], ['GR','Samuel Soares','POR',31,24],
+  ['DEF','Tomás Araújo','POR',36,24], ['DEF','Alessandro Circati','AUS',33,23], ['DEF','Alexander Bah','DIN',32,28],
+  ['DEF','Samuel Dahl','SUE',31,23], ['DEF','Souffian El Karouani','MAR',29,26], ['DEF','Daniel Banjaqui','POR',25,19],
+  ['MED','João Palhinha','POR',39,31], ['MED','Fredrik Aursnes','NOR',37,30], ['MED','Georgiy Sudakov','UCR',37,24],
+  ['MED','Enzo Barrenechea','ARG',34,25], ['MED','Leandro Barreiro','LUX',33,26], ['MED','Claudio Echeverri','ARG',32,20],
+  ['AV','Vangelis Pavlidis','GRE',39,27], ['AV','Andreas Schjelderup','NOR',36,22], ['AV','Jhon Durán','COL',36,22],
+  ['AV','Dodi Lukébakio','BEL',35,28], ['AV','Jakub Kamiński','POL',33,24], ['AV','Gianluca Prestianni','ARG',30,20],
+];
+
+const CLASSIFICACAO = [
+  ['SL Benfica',9,7,1,1,19,6], ['FC Porto',9,6,2,1,17,7], ['Sporting CP',9,6,1,2,18,9], ['SC Braga',9,4,2,3,13,11],
+  ['FC Famalicão',9,3,2,4,10,13], ['GD Estoril Praia',9,2,2,5,9,15], ['CF Estrela Amadora',9,1,3,5,7,16], ['FC Alverca',9,1,1,7,6,22],
+];
+
+const JOGOS = [
+  { casa: 'SL Benfica', fora: 'FC Porto', golos: [[12,'c','Pavlidis'],[38,'f','Samu'],[71,'c','Sudakov']] },
+  { casa: 'Sporting CP', fora: 'FC Alverca', golos: [[5,'c','Suárez'],[44,'c','Trincão'],[63,'f','Figueiredo'],[88,'c','Quenda']] },
+  { casa: 'SC Braga', fora: 'GD Estoril Praia', golos: [[27,'f','Begraoui'],[80,'c','Zalazar']] },
+  { casa: 'CF Estrela Amadora', fora: 'FC Famalicão', golos: [[56,'f','Sorriso']] },
+];
+
+const MERCADO = [
+  ['MED','Morten Hjulmand','Sporting CP',38,27,'12.000.000 €','14.500.000 €','Porto'],
+  ['AV','Ricardo Horta','SC Braga',33,32,'2.500.000 €','3.100.000 €','—'],
+  ['DEF','Zé Pedro','FC Porto',31,28,'1.800.000 €','1.800.000 €','—'],
+  ['GR','Joel Robles','GD Estoril Praia',27,35,'300.000 €','420.000 €','Famalicão'],
+  ['AV','Lukas Hornicek','SC Braga',29,23,'900.000 €','1.250.000 €','Benfica'],
+];
+
+const temPos = (p) => `<span class="pos pos-${p}">${p}</span>`;
+const barra = (f) => `<span class="forca-barra" style="width:${f * 1.6}px"></span> ${f}`;
+
+function cabecalho(ativo) {
+  return `
+    <header class="barra"><span class="clube">SL Benfica</span>
+      <span class="info">1ª Divisão · Época 2026/27 · Jornada 10 · Saldo 48.750.000 €</span></header>
+    <nav class="menu">${MENU.map((m) => `<a href="#" class="${m === ativo ? 'ativo' : ''}">${m}</a>`).join('')}</nav>`;
+}
+
+function ecraPlantel() {
+  const linhas = PLANTEL.map(([p, n, pais, f, idade], i) => `
+    <tr class="${i === 8 ? 'sel' : ''}"><td>${i < 11 ? '●' : ''}</td><td>${temPos(p)}</td><td>${n}</td><td>${pais}</td>
+    <td class="n">${idade}</td><td>${barra(f)}</td><td class="n">${[0,0,1,0,0,0,0,0,2,1,3,0,1,0,8,4,3,2,1,0][i]}</td></tr>`).join('');
+  return `${cabecalho('Plantel')}
+    <div class="conteudo">
+      <div class="painel"><h3>Plantel (20/20)</h3>
+        <table><thead><tr><th></th><th>Pos</th><th>Nome</th><th>Nac</th><th class="n">Idade</th><th>Força</th><th class="n">Golos</th></tr></thead>
+        <tbody>${linhas}</tbody></table></div>
+      <div style="display:grid;gap:12px;align-content:start">
+        <div class="painel"><h3>Próximo jogo</h3><p style="margin:0">Jornada 10 · Em casa<br><b>SL Benfica – FC Porto</b><br>Árbitro: Artur Soares Dias</p></div>
+        <div class="painel"><h3>Tática</h3><p style="margin:0">4-3-3 · Força do 11: <b>36,4</b></p></div>
+        <div class="painel"><h3>Treinadores</h3><p style="margin:0">Marco — <b>a decidir…</b><br>Rui (FC Porto) — <b>pronto ✓</b><br>Tiago (Sporting) — <b>pronto ✓</b></p>
+          <div class="acoes"><button>Pronto</button><button class="sec">Escolher 11 automático</button></div></div>
+      </div>
+    </div>`;
+}
+
+function ecraJornada() {
+  const jogos = JOGOS.map((j, i) => `
+    <div class="jogo" data-jogo="${i}"><span class="casa">${j.casa}</span><span class="res">0 - 0</span><span class="fora">${j.fora}</span>
+    <span class="marcadores"></span></div>`).join('');
+  return `${cabecalho('Jogar')}
+    <div class="conteudo">
+      <div class="painel"><h3>Jornada 10 · 1ª Divisão · <span class="minuto">0'</span></h3><div class="jogos">${jogos}</div></div>
+      <div style="display:grid;gap:12px;align-content:start">
+        <div class="painel"><h3>Outras divisões</h3><p style="margin:0">2ª Divisão · 4 jogos<br>3ª Divisão · 4 jogos<br>4ª Divisão · 4 jogos<br>5ª Divisão · 4 jogos</p></div>
+        <div class="painel"><h3>Intervalo</h3><p style="margin:0">Aos 45' podes fazer até 3 substituições.</p>
+          <div class="acoes"><button>Substituições</button><button class="sec">Acelerar</button></div></div>
+      </div>
+    </div>`;
+}
+
+function ecraClassificacao() {
+  const linhas = CLASSIFICACAO.map(([n, j, v, e, d, gm, gs], i) => `
+    <tr class="${i < 2 ? 'sobe' : ''} ${i > 5 ? 'desce' : ''} ${n === 'SL Benfica' ? 'sel' : ''}">
+    <td>${i + 1}</td><td>${n}</td><td class="n">${j}</td><td class="n">${v}</td><td class="n">${e}</td><td class="n">${d}</td>
+    <td class="n">${gm}</td><td class="n">${gs}</td><td class="n">${gm - gs > 0 ? '+' : ''}${gm - gs}</td><td class="n"><b>${v * 3 + e}</b></td></tr>`).join('');
+  return `${cabecalho('Classificação')}
+    <div class="conteudo">
+      <div class="painel"><h3>1ª Divisão</h3>
+        <table><thead><tr><th>#</th><th>Equipa</th><th class="n">J</th><th class="n">V</th><th class="n">E</th><th class="n">D</th><th class="n">GM</th><th class="n">GS</th><th class="n">DG</th><th class="n">P</th></tr></thead>
+        <tbody>${linhas}</tbody></table></div>
+      <div style="display:grid;gap:12px;align-content:start">
+        <div class="painel"><h3>Melhores marcadores</h3><p style="margin:0">1. Pavlidis (Benfica) 8<br>2. Suárez (Sporting) 7<br>3. Samu (Porto) 6<br>4. Zalazar (Braga) 5</p></div>
+        <div class="painel"><h3>Legenda</h3><p style="margin:0">1º e 2º: campeão / Taça<br>7º e 8º: descem à 2ª Divisão</p></div>
+      </div>
+    </div>`;
+}
+
+function ecraMercado() {
+  const linhas = MERCADO.map(([p, n, c, f, idade, base, atual, quem], i) => `
+    <tr class="${i === 0 ? 'sel' : ''}"><td>${temPos(p)}</td><td>${n}</td><td>${c}</td><td class="n">${idade}</td><td>${barra(f)}</td>
+    <td class="n">${base}</td><td class="n"><b>${atual}</b></td><td>${quem}</td></tr>`).join('');
+  return `${cabecalho('Mercado')}
+    <div class="conteudo">
+      <div class="painel"><h3>Leilões a decorrer</h3>
+        <table><thead><tr><th>Pos</th><th>Jogador</th><th>Clube</th><th class="n">Idade</th><th>Força</th><th class="n">Base</th><th class="n">Licitação</th><th>Por</th></tr></thead>
+        <tbody>${linhas}</tbody></table>
+        <div class="acoes"><button>Licitar</button><button class="sec">Pôr jogador à venda</button></div></div>
+      <div style="display:grid;gap:12px;align-content:start">
+        <div class="painel"><h3>Finanças</h3><p style="margin:0">Saldo: <b>48.750.000 €</b><br>Salários/jornada: 1.320.000 €<br>Última bilheteira: 2.890.000 €<br>Estádio: 64.642 lugares</p></div>
+        <div class="painel"><h3>Propostas recebidas</h3><p style="margin:0">Liverpool oferece <b>60.000.000 €</b> por Tomás Araújo.</p>
+          <div class="acoes"><button>Aceitar</button><button class="sec">Recusar</button></div></div>
+      </div>
+    </div>`;
+}
+
+const ECRAS = [
+  ['Plantel (o turno do treinador)', ecraPlantel],
+  ['Jornada ao vivo', ecraJornada],
+  ['Classificação', ecraClassificacao],
+  ['Mercado e leilões', ecraMercado],
+];
+
+const palco = document.getElementById('palco');
+const seletor = document.getElementById('seletor');
+const descricao = document.getElementById('descricao');
+
+function mostrar(tema) {
+  document.body.className = tema.id;
+  descricao.textContent = tema.desc;
+  palco.innerHTML = ECRAS.map(([titulo, fn]) => `<div><div class="rotulo">${titulo}</div><section class="ecra">${fn()}</section></div>`).join('');
+  seletor.querySelectorAll('button').forEach((b) => b.classList.toggle('ativo', b.dataset.id === tema.id));
+  try { localStorage.setItem('chicotada-tema', tema.id); } catch {}
+}
+
+TEMAS.forEach((t) => {
+  const b = document.createElement('button');
+  b.textContent = t.nome;
+  b.dataset.id = t.id;
+  b.onclick = () => mostrar(t);
+  seletor.appendChild(b);
+});
+
+// Simulação da jornada ao vivo: o minuto avança e os golos aparecem quando acontecem
+let minuto = 0;
+setInterval(() => {
+  minuto = minuto >= 95 ? 0 : minuto + 1;
+  const m = Math.min(minuto, 90);
+  document.querySelectorAll('.minuto').forEach((el) => (el.textContent = minuto > 90 ? 'Final' : m === 45 ? 'Intervalo' : `${m}'`));
+  JOGOS.forEach((j, i) => {
+    const marcados = j.golos.filter(([min]) => min <= m);
+    const c = marcados.filter((g) => g[1] === 'c').length;
+    const f = marcados.length - c;
+    document.querySelectorAll(`[data-jogo="${i}"]`).forEach((el) => {
+      const res = el.querySelector('.res');
+      const novo = `${c} - ${f}`;
+      if (res.textContent !== novo) {
+        res.textContent = novo;
+        if (marcados.length) { res.classList.remove('golo-novo'); void res.offsetWidth; res.classList.add('golo-novo'); }
+      }
+      el.querySelector('.marcadores').textContent = marcados.map(([min, , nome]) => `${nome} ${min}'`).join(' · ');
+    });
+  });
+}, 250);
+
+let inicial = TEMAS[0];
+try { inicial = TEMAS.find((t) => t.id === localStorage.getItem('chicotada-tema')) ?? TEMAS[0]; } catch {}
+mostrar(inicial);
+</script>
+</body>
+</html>
